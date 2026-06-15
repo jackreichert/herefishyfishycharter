@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Here Fishy Fishy Charters — Design Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0c0c0f;
+  color: #e8e6e1;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ── HEADER ──────────────────────────────────────────────── */
+.header {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 6vw, 4rem) clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  max-width: 1300px;
+  margin-inline: auto;
+}
+.header-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b8a278;
+  margin-bottom: 1rem;
+}
+.header h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #f0ece4;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.header p {
+  font-size: 1rem;
+  font-weight: 300;
+  color: #888;
+  max-width: 56ch;
+  line-height: 1.65;
+}
+
+/* ── GRID ────────────────────────────────────────────────── */
+.concepts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── CARD ────────────────────────────────────────────────── */
+.concept {
+  background: #0c0c0f;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s ease;
+}
+.concept:hover { background: #111116; }
+
+.concept-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #080808;
+  display: block;
+  cursor: pointer;
+}
+.concept-preview iframe {
+  width: 200%;
+  height: 200%;
+  border: none;
+  transform: scale(0.5);
+  transform-origin: top left;
+  pointer-events: none;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.concept-preview:hover iframe {
+  transform: scale(0.515);
+}
+.concept-preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, #0c0c0f 100%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+.concept-preview:hover .concept-preview-overlay {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.22) 0%, #0c0c0f 100%);
+}
+.preview-label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.concept-preview:hover .preview-label { opacity: 1; }
+.preview-label span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(10,10,14,0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 100px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #e8e6e1;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transform: translateY(5px);
+  transition: transform 0.25s ease;
+}
+.concept-preview:hover .preview-label span { transform: translateY(0); }
+
+.concept-body {
+  padding: 1.75rem 2rem 2.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+.concept-tag::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.tag-v1 { color: #c4956a; }
+.tag-v2 { color: #5b8fd4; }
+.tag-v3 { color: #54a87f; }
+
+.concept h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #f0ece4;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.concept p {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: #666;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.concept-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.meta-row {
+  display: flex;
+  gap: 0.625rem;
+  align-items: baseline;
+  font-size: 0.75rem;
+}
+.meta-label {
+  color: #444;
+  width: 68px;
+  flex-shrink: 0;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.meta-val { color: #777; }
+
+.concept-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  margin: 0 2rem 1.75rem;
+  padding: 0.8125rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.concept-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.concept-link:hover svg { transform: translateX(3px); }
+.concept-link:active { transform: scale(0.98); }
+.link-v1 { background: rgba(196,149,106,0.1); color: #c4956a; border: 1px solid rgba(196,149,106,0.25); }
+.link-v1:hover { background: rgba(196,149,106,0.2); color: #ddb07a; box-shadow: 0 0 0 3px rgba(196,149,106,0.1); }
+.link-v2 { background: rgba(91,143,212,0.1); color: #5b8fd4; border: 1px solid rgba(91,143,212,0.25); }
+.link-v2:hover { background: rgba(91,143,212,0.2); color: #7daae0; box-shadow: 0 0 0 3px rgba(91,143,212,0.1); }
+.link-v3 { background: rgba(84,168,127,0.1); color: #54a87f; border: 1px solid rgba(84,168,127,0.25); }
+.link-v3:hover { background: rgba(84,168,127,0.2); color: #6dc49a; box-shadow: 0 0 0 3px rgba(84,168,127,0.1); }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+.footer {
+  padding: 2rem clamp(1.5rem, 6vw, 4rem);
+  text-align: center;
+  font-size: 0.75rem;
+  color: #333;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  max-width: 1300px;
+  margin-inline: auto;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .concepts { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .concept-body { padding: 1.5rem 1.5rem 2rem; }
+  .concept-link { padding: 1rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div style="max-width: 1300px; margin-inline: auto;">
+
+  <header class="header">
+    <p class="header-eyebrow">Here Fishy Fishy Charters · Sayreville, NJ</p>
+    <h1>Three design directions.<br>One great charter.</h1>
+    <p>Review the concepts below and choose the direction that feels right — or mix and match elements from each. All three use the real photos, pricing, and contact information.</p>
+  </header>
+
+  <div class="concepts">
+
+    <!-- V1 ─── HIGH-END ───────────────────────────────────── -->
+    <article class="concept">
+      <a href="v1-highend.html" target="_blank" class="concept-preview" aria-label="Open Version 1 — High-End Professional">
+        <iframe
+          src="v1-highend.html"
+          title="Preview of Version 1 — High-End Professional"
+          loading="lazy"
+          scrolling="no"
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe>
+        <div class="concept-preview-overlay"></div>
+        <div class="preview-label"><span>Open full page ↗</span></div>
+      </a>
+      <div class="concept-body">
+        <span class="concept-tag tag-v1">Version 1</span>
+        <h2>High-End Professional</h2>
+        <p>Dark, authoritative, editorial. Cormorant Garamond display type, near-black background, deep crimson and burnished gold accents. Targets serious anglers, corporate groups, and clients who evaluate a charter by track record — not by the pitch.</p>
+        <div class="concept-meta">
+          <div class="meta-row"><span class="meta-label">Feel</span><span class="meta-val">Rugged luxury · Maritime authority</span></div>
+          <div class="meta-row"><span class="meta-label">Palette</span><span class="meta-val">Near-black · Deep crimson · Amber gold</span></div>
+          <div class="meta-row"><span class="meta-label">Type</span><span class="meta-val">Cormorant Garamond + Inter</span></div>
+          <div class="meta-row"><span class="meta-label">Copy</span><span class="meta-val">Terse, confident — lets the record speak</span></div>
+        </div>
+      </div>
+      <a href="v1-highend.html" class="concept-link link-v1" target="_blank">
+        Open full page
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <!-- V2 ─── PROFESSIONAL ────────────────────────────────── -->
+    <article class="concept">
+      <a href="v2-professional.html" target="_blank" class="concept-preview" aria-label="Open Version 2 — Professional Upgrade">
+        <iframe
+          src="v2-professional.html"
+          title="Preview of Version 2 — Professional"
+          loading="lazy"
+          scrolling="no"
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe>
+        <div class="concept-preview-overlay"></div>
+        <div class="preview-label"><span>Open full page ↗</span></div>
+      </a>
+      <div class="concept-body">
+        <span class="concept-tag tag-v2">Version 2</span>
+        <h2>Professional Upgrade</h2>
+        <p>Clean, confident, coastal. Pure white background with deep ocean blue and warm coral accents. Uses the original text verbatim where it matters. Full navigation, photo stacks, species grid, and pricing. The clearest step-up from the current Squarespace site.</p>
+        <div class="concept-meta">
+          <div class="meta-row"><span class="meta-label">Feel</span><span class="meta-val">Coastal professional · Warm confidence</span></div>
+          <div class="meta-row"><span class="meta-label">Palette</span><span class="meta-val">Pure white · Ocean blue · Coral CTA</span></div>
+          <div class="meta-row"><span class="meta-label">Type</span><span class="meta-val">DM Serif Display + DM Sans</span></div>
+          <div class="meta-row"><span class="meta-label">Copy</span><span class="meta-val">Original text · Informative, genuine</span></div>
+        </div>
+      </div>
+      <a href="v2-professional.html" class="concept-link link-v2" target="_blank">
+        Open full page
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <!-- V3 ─── WELCOMING ───────────────────────────────────── -->
+    <article class="concept">
+      <a href="v3-family.html" target="_blank" class="concept-preview" aria-label="Open Version 3 — Warm & Welcoming">
+        <iframe
+          src="v3-family.html"
+          title="Preview of Version 3 — Welcoming"
+          loading="lazy"
+          scrolling="no"
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe>
+        <div class="concept-preview-overlay"></div>
+        <div class="preview-label"><span>Open full page ↗</span></div>
+      </a>
+      <div class="concept-body">
+        <span class="concept-tag tag-v3">Version 3</span>
+        <h2>Logo-First &amp; Playful</h2>
+        <p>Built from the logo outward. The charter's own seal — cobalt, cream, gold — is the hero. Bevan display type echoes the logo's lettering. Hard drop shadows on cobalt headings match the logo's own. Welcoming and energetic without ever being precious.</p>
+        <div class="concept-meta">
+          <div class="meta-row"><span class="meta-label">Feel</span><span class="meta-val">Bold · Playful · Brand-native</span></div>
+          <div class="meta-row"><span class="meta-label">Palette</span><span class="meta-val">Cobalt blue · Warm cream · Logo gold</span></div>
+          <div class="meta-row"><span class="meta-label">Type</span><span class="meta-val">Bevan + Lato</span></div>
+          <div class="meta-row"><span class="meta-label">Copy</span><span class="meta-val">Enthusiastic, confident, accessible</span></div>
+        </div>
+      </div>
+      <a href="v3-family.html" class="concept-link link-v3" target="_blank">
+        Open full page
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+  </div>
+
+  <footer class="footer">
+    Here Fishy Fishy Charters · (570) 647-5060 · fish18405@gmail.com · Sayreville, NJ
+  </footer>
+
+</div>
+
+</body>
+</html>

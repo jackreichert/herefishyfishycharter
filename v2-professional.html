@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Here Fishy Fishy Charters · Charter Fishing in Sayreville, NJ</title>
+<meta name="description" content="Charter fishing out of Sayreville, NJ with Captain Craig. 40+ years experience. Gear, license & First Mate included. Call to book your trip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --bg:          oklch(1.000 0.000 0);
+  --surface:     oklch(0.966 0.006 220);
+  --surface-hi:  oklch(0.925 0.010 220);
+  --ink:         oklch(0.14 0.012 220);
+  --ink-dim:     oklch(0.30 0.012 220);
+  --muted:       oklch(0.48 0.012 220);
+  --primary:     oklch(0.38 0.178 220);
+  --primary-lt:  oklch(0.46 0.178 220);
+  --primary-fg:  oklch(0.98 0.003 0);
+  --accent:      oklch(0.60 0.165 25);
+  --accent-lt:   oklch(0.68 0.155 25);
+  --accent-fg:   oklch(0.98 0.003 0);
+  --border:      oklch(0.88 0.008 220);
+  --border-hi:   oklch(0.78 0.010 220);
+  --max:         1180px;
+  --nav-h:       72px;
+}
+
+/* ─── RESET ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+h1, h2, h3 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; max-width: 65ch; }
+
+/* ─── LAYOUT ─────────────────────────────────────────── */
+.wrap {
+  width: min(var(--max), 100% - clamp(2rem, 8vw, 6rem) * 2);
+  margin-inline: auto;
+}
+
+/* ─── NAV ────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(1.5rem, 5vw, 3.5rem);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s ease;
+}
+.nav.is-scrolled {
+  box-shadow: 0 2px 16px oklch(0.14 0.012 220 / 0.08);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.nav-logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+.nav-brand-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.nav-brand-name small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-dim);
+  transition: color 0.2s ease;
+}
+.nav-links a:hover { color: var(--primary); }
+.nav-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+.nav-tel:hover { background: var(--accent-lt); }
+.nav-tel svg { width: 13px; height: 13px; flex-shrink: 0; }
+.nav-mobile-tel { display: none; }
+
+/* ─── HERO ───────────────────────────────────────────── */
+.hero {
+  padding-top: var(--nav-h);
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 7vw, 6rem) clamp(2rem, 6vw, 5rem) clamp(3rem, 7vw, 6rem) clamp(2rem, 8vw, 6rem);
+}
+.hero-kicker {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.25rem;
+}
+.hero-h1 {
+  font-size: clamp(2.75rem, 5vw, 4.25rem);
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+}
+.hero-p {
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  color: var(--ink-dim);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  max-width: 48ch;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.875rem 1.875rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+.btn-primary:hover { background: var(--accent-lt); }
+.btn-primary svg { width: 16px; height: 16px; }
+.btn-secondary {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+.btn-secondary:hover { gap: 0.625rem; color: var(--primary-lt); }
+.hero-image {
+  position: relative;
+  overflow: hidden;
+}
+.hero-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.hero-badges {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: oklch(1 0 0 / 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.5rem 0.875rem;
+  border-radius: 6px;
+}
+.badge svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
+
+/* ─── ABOUT ──────────────────────────────────────────── */
+.about-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: start;
+}
+.about-copy h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.about-copy p {
+  font-size: 1rem;
+  color: var(--ink-dim);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+  max-width: 60ch;
+}
+.about-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.about-photo img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.about-photo img:first-child {
+  aspect-ratio: 4 / 3;
+  object-position: center 25%;
+}
+.about-photo img:last-child {
+  aspect-ratio: 16 / 9;
+  object-position: center 60%;
+}
+
+/* ─── SPECIES ────────────────────────────────────────── */
+.species-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background: var(--surface);
+}
+.species-sec h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.species-sec > .wrap > p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  margin-bottom: 3rem;
+  max-width: 60ch;
+}
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.species-cell {
+  background: var(--bg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: background 0.2s ease;
+}
+.species-cell:hover { background: var(--surface-hi); }
+.species-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1875rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.species-alt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ─── VESSEL ─────────────────────────────────────────── */
+.vessel-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+.vessel-grid {
+  display: grid;
+  grid-template-columns: 48fr 52fr;
+  gap: clamp(3rem, 7vw, 6rem);
+  align-items: center;
+}
+.vessel-img-stack {
+  display: grid;
+  gap: 1rem;
+}
+.vessel-img-main img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 10px;
+}
+.vessel-img-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.vessel-img-sub img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.vessel-copy h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.vessel-copy > p {
+  font-size: 1rem;
+  color: var(--ink-dim);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 52ch;
+}
+.amenities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+}
+.amenity {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  color: var(--ink-dim);
+}
+.amenity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ─── INCLUDED ───────────────────────────────────────── */
+.included-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background: var(--surface);
+}
+.included-intro { margin-bottom: 3rem; }
+.included-intro h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.included-intro p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.included-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem clamp(3rem, 7vw, 6rem);
+}
+.included-group h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--primary);
+  display: inline-block;
+}
+.included-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+.included-list li::before {
+  content: '✓';
+  color: var(--primary);
+  font-weight: 500;
+  flex-shrink: 0;
+  font-size: 0.875rem;
+}
+.included-note {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-hi);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--ink-dim);
+  line-height: 1.65;
+  max-width: 75ch;
+}
+/* ─── GALLERY ────────────────────────────────────────── */
+.gallery-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+.gallery-sec h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.gallery-sec > .wrap > p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  max-width: 60ch;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 240px;
+  gap: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gallery-item { overflow: hidden; }
+.gallery-tall { grid-row: span 2; }
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-item:hover img { transform: scale(1.05); }
+@media (max-width: 860px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+}
+
+/* ─── RATES ─────────────────────────────────────────── */
+.rates-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background: var(--ink);
+}
+.rates-sec .overline-light {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.rates-sec h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: oklch(0.93 0.008 220);
+  margin-bottom: 2.5rem;
+}
+.rates-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+.rate-card {
+  background: oklch(0.18 0.010 220);
+  border-radius: 10px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.rate-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.rate-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.75rem;
+  color: oklch(0.90 0.008 220);
+  line-height: 1.15;
+}
+.rate-hours {
+  font-size: 0.875rem;
+  color: oklch(0.55 0.010 220);
+  margin-bottom: 0.75rem;
+}
+.rate-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3rem;
+  color: oklch(0.90 0.008 220);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.rate-deposit {
+  font-size: 0.75rem;
+  color: oklch(0.50 0.010 220);
+  margin-top: 0.375rem;
+  line-height: 1.5;
+}
+.rates-fine {
+  font-size: 0.875rem;
+  color: oklch(0.50 0.010 220);
+  line-height: 1.65;
+  max-width: 60ch;
+  margin-bottom: 0.75rem;
+}
+.rates-contact {
+  font-size: 0.875rem;
+  color: oklch(0.50 0.010 220);
+}
+.rates-contact a { color: var(--accent); transition: color 0.2s ease; }
+.rates-contact a:hover { color: oklch(0.85 0.100 25); }
+@media (max-width: 560px) {
+  .rates-row { grid-template-columns: 1fr; }
+}
+/* ─── TESTIMONIALS ───────────────────────────────────── */
+.testimonials-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+.testimonials-sec h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 3rem;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.review {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.review-stars {
+  display: flex;
+  gap: 0.25rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+.review-text {
+  font-size: 0.9375rem;
+  color: var(--ink-dim);
+  line-height: 1.7;
+  font-style: italic;
+  max-width: none;
+}
+.review-author {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+/* ─── BOOK ───────────────────────────────────────────── */
+.book-sec {
+  padding-block: clamp(5rem, 9vw, 8rem);
+  background: var(--primary);
+  text-align: center;
+}
+.book-sec h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  color: var(--primary-fg);
+  margin-bottom: 1rem;
+}
+.book-sec p {
+  font-size: 1rem;
+  color: oklch(0.85 0.030 220);
+  margin-bottom: 2.5rem;
+  max-width: 50ch;
+  margin-inline: auto;
+}
+.book-phone {
+  display: block;
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  color: oklch(0.95 0.010 65);
+  margin-bottom: 2.25rem;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+.book-phone:hover { color: oklch(1 0 0); }
+.book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: var(--bg);
+  color: var(--primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.9375rem 2.25rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+.book-btn:hover { background: var(--surface); }
+.book-btn svg { width: 16px; height: 16px; }
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+.site-footer {
+  background: var(--ink);
+  padding-block: 2.5rem;
+  color: oklch(0.65 0.008 220);
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: oklch(0.92 0.008 220);
+}
+.footer-info {
+  font-size: 0.8125rem;
+  color: oklch(0.55 0.008 220);
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.footer-info a { color: oklch(0.73 0.120 65); transition: color 0.2s ease; }
+.footer-info a:hover { color: oklch(0.85 0.100 65); }
+
+/* ─── MOTION ─────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-text { padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem); }
+  .hero-image { height: 52vw; min-height: 300px; position: relative; }
+  .hero-image img { position: absolute; }
+  .nav-links { display: none; }
+  .nav-mobile-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: var(--accent);
+    color: var(--accent-fg);
+    padding: 0.5rem 1.125rem;
+    border-radius: 6px;
+  }
+  .nav-mobile-tel svg { width: 13px; height: 13px; }
+  .nav-tel { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo img:last-child { display: none; }
+  .vessel-grid { grid-template-columns: 1fr; }
+  .vessel-img-sub { display: none; }
+  .included-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .reviews-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .footer-info { flex-direction: column; gap: 0.375rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────── -->
+<nav class="nav" id="site-nav" aria-label="Site navigation">
+  <a href="#" class="nav-brand" aria-label="Here Fishy Fishy Charters — home">
+    <img class="nav-logo-img" src="images/IMG_9320.png" alt="" aria-hidden="true" />
+    <span class="nav-brand-name">
+      Here Fishy Fishy Charters
+      <small>Sayreville, NJ</small>
+    </span>
+  </a>
+  <div class="nav-links" role="list">
+    <a href="#about" role="listitem">Captain</a>
+    <a href="#species" role="listitem">Species</a>
+    <a href="#vessel" role="listitem">The Boat</a>
+    <a href="#included" role="listitem">What's Included</a>
+  </div>
+  <a href="tel:+15706475060" class="nav-tel" aria-label="Call to book: (570) 647-5060">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.12 2.38 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 14.92z"/>
+    </svg>
+    Call to Book
+  </a>
+  <a href="tel:+15706475060" class="nav-mobile-tel" aria-label="Call (570) 647-5060">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.12 2.38 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 14.92z"/>
+    </svg>
+    Call
+  </a>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────── -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="hero-kicker">Private Charter · Sayreville, NJ</p>
+    <h1 class="hero-h1" id="hero-title">Excited to go fishing?</h1>
+    <p class="hero-p">Look no further than Here Fishy Fishy Charters! Having logged more than 40 years of fishing with many years on these tides, Captain Craig can put you on the fish.</p>
+    <div class="hero-actions">
+      <a href="tel:+15706475060" class="btn-primary" aria-label="Call (570) 647-5060 to book">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.12 2.38 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 14.92z"/>
+        </svg>
+        (570) 647-5060
+      </a>
+      <a href="#about" class="btn-secondary">
+        Learn more
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-image" aria-hidden="true">
+    <img
+      src="images/IMG_8542.jpeg"
+      alt="The Here Fishy Fishy charter vessel on the water in Sayreville, NJ"
+    />
+    <div class="hero-badges" aria-hidden="true">
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        40+ years experience
+      </span>
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        License included
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────────── -->
+<section class="about-sec" id="about" aria-labelledby="about-heading">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <h2 id="about-heading">About Captain Craig</h2>
+        <p>Having logged more than 40 years of fishing with many years on these tides, Captain Craig can put you on the fish. He uses various methods depending on the species you are out for.</p>
+        <p>Capt. Craig has fishing gear for you, as well as lures and bait. Fishermen — feel free to bring your own gear. We know some people have their own lucky rods or lures, and that's just fine.</p>
+        <p>You'll have the help of a First Mate to put you on the fish and assist with your technique if needed. A 20% tip is customary to show your appreciation for their hard work, as they work for tips.</p>
+        <p>Your fishing license for the day is covered by the charter boat — just show up ready for a good time!</p>
+      </div>
+      <div class="about-photo reveal">
+        <img
+          src="images/1000026034.jpeg"
+          alt="Captain Craig at the dock with a trophy catch"
+        />
+        <img
+          src="images/IMG_9214.jpeg"
+          alt="A full day's catch at the Sayreville dock"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SPECIES ───────────────────────────────────────── -->
+<section class="species-sec" id="species" aria-labelledby="species-heading">
+  <div class="wrap">
+    <h2 id="species-heading" class="reveal">What you might catch</h2>
+    <p class="reveal">Depending on the time of year, you might hook into some of these species — and who knows what else!</p>
+    <div class="species-grid reveal" role="list" aria-label="Target fish species">
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Flounder</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Mahi Mahi</span>
+        <span class="species-alt">Dolphin</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Tautog</span>
+        <span class="species-alt">Drummer / Rock Blackfish</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Bluefin Tuna</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Striped Bass</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Black Seabass</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Yellowfin Tuna</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Bluefish</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Lingcod</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Black Rockfish</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">Scup</span>
+        <span class="species-alt">Porgy</span>
+      </div>
+      <div class="species-cell" role="listitem">
+        <span class="species-name">& more</span>
+        <span class="species-alt">Season dependent</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VESSEL ────────────────────────────────────────── -->
+<section class="vessel-sec" id="vessel" aria-labelledby="vessel-heading">
+  <div class="wrap">
+    <div class="vessel-grid">
+      <div class="vessel-img-stack reveal">
+        <div class="vessel-img-main">
+          <img
+            src="images/IMG_9159.jpeg"
+            alt="Guests fishing from the deck of the Here Fishy Fishy vessel"
+          />
+        </div>
+        <div class="vessel-img-sub" aria-hidden="true">
+          <img src="images/IMG_8636.jpeg" alt="Aerial view of guests fishing from the stern" />
+          <img src="images/IMG_9272.jpeg" alt="Guests at the bow getting a strike" />
+        </div>
+      </div>
+      <div class="vessel-copy reveal">
+        <h2 id="vessel-heading">A 32&#8242; Ocean Sportfish</h2>
+        <p>Capt. Craig runs a 32' Ocean Sportfish that holds up to 6 passengers. It has everything you need for a productive day on the water.</p>
+        <ul class="amenities" aria-label="Vessel amenities">
+          <li class="amenity">
+            <span class="amenity-dot" aria-hidden="true"></span>
+            Climate-controlled cabin
+          </li>
+          <li class="amenity">
+            <span class="amenity-dot" aria-hidden="true"></span>
+            Full bathroom on board
+          </li>
+          <li class="amenity">
+            <span class="amenity-dot" aria-hidden="true"></span>
+            Up to 6 passengers
+          </li>
+          <li class="amenity">
+            <span class="amenity-dot" aria-hidden="true"></span>
+            All fishing gear provided
+          </li>
+          <li class="amenity">
+            <span class="amenity-dot" aria-hidden="true"></span>
+            Adult & child life vests
+          </li>
+          <li class="amenity">
+            <span class="amenity-dot" aria-hidden="true"></span>
+            Life raft on board
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INCLUDED ──────────────────────────────────────── -->
+<section class="included-sec" id="included" aria-labelledby="included-heading">
+  <div class="wrap">
+    <div class="included-intro reveal">
+      <h2 id="included-heading">Everything you need to fish</h2>
+      <p>Here's what's covered and what to bring to make the most of your charter.</p>
+    </div>
+    <div class="included-grid">
+      <div class="included-group reveal">
+        <h3>Included</h3>
+        <ul class="included-list">
+          <li>All fishing gear, lures, and bait</li>
+          <li>Licensed First Mate on board to assist</li>
+          <li>Full-day fishing license for all guests</li>
+          <li>Captain manages all regulations</li>
+          <li>Adult and child-sized life vests</li>
+          <li>Life raft for safety</li>
+        </ul>
+      </div>
+      <div class="included-group reveal">
+        <h3>Bring with you</h3>
+        <ul class="included-list">
+          <li>Sunscreen (non-spray), sunglasses</li>
+          <li>Snacks, food, and drinks</li>
+          <li>Alcohol OK — no hard liquor or glass bottles</li>
+          <li>Motion sickness medicine if needed</li>
+          <li>Your own rod or lures (optional — we have everything)</li>
+          <li>20% tip for the First Mate (customary)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="included-note reveal">
+      Some fish have special regulations, including when you can keep them or return them. Your captain will help you follow regulations while you fish — no need to worry about it.
+    </p>
+  </div>
+</section>
+
+<!-- ─── GALLERY ───────────────────────────────────────────── -->
+<section class="gallery-sec" aria-labelledby="gallery-heading">
+  <div class="wrap">
+    <h2 id="gallery-heading" class="reveal">Recent trips</h2>
+    <p class="reveal">A look at what's been coming up on the lines lately.</p>
+  </div>
+  <div style="padding-inline: clamp(1rem, 3vw, 2rem);">
+    <div class="gallery-grid" role="list" aria-label="Photo gallery of recent charter trips">
+      <div class="gallery-item gallery-tall">
+        <img src="images/IMG_8542.jpeg" alt="The Here Fishy Fishy charter vessel arriving at the Sayreville marina" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/1000026034.jpeg" alt="Captain Craig at the dock with a trophy tautog" loading="lazy">
+      </div>
+      <div class="gallery-item gallery-tall">
+        <img src="images/IMG_9214.jpeg" alt="A full day's catch — flounder, tautog, and sea bass — laid out on the dock" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/20260517_155536.jpeg" alt="A happy angler showing off a black sea bass caught on board" loading="lazy">
+      </div>
+      <div class="gallery-item gallery-tall">
+        <img src="images/IMG_9216.jpeg" alt="A proud angler holding up a striped bass on a clear fall day" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_7438.jpeg" alt="An angler fighting a fish at the stern rail, rod bent hard" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_8636.jpeg" alt="Overhead view of guests fishing from the stern deck" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_9159.jpeg" alt="Group of anglers working the stern in grey autumn conditions" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_9272.jpeg" alt="Guests at the bow with lines in — someone's getting a strike" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_7319.jpeg" alt="Anglers watching rods from the stern, lines in the water" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_8551.jpeg" alt="Action on the stern — multiple rods bent at once" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_8596.jpeg" alt="Fishing action from the deck of the Here Fishy Fishy" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_5839.jpeg" alt="A nice catch on board the Here Fishy Fishy charter" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_9165.jpg" alt="The Here Fishy Fishy running at speed across open water" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RATES ─────────────────────────────────────────────────────── -->
+<section class="rates-sec" id="rates" aria-labelledby="rates-heading">
+  <div class="wrap">
+    <span class="overline-light">Rates &amp; Booking</span>
+    <h2 id="rates-heading" class="reveal">Charter pricing</h2>
+    <div class="rates-row reveal">
+      <div class="rate-card">
+        <span class="rate-label">Half Day</span>
+        <div class="rate-name">4 Hours</div>
+        <div class="rate-hours">All day out on the water — morning to afternoon</div>
+        <div class="rate-price">$650</div>
+        <div class="rate-deposit">$200 deposit required at booking</div>
+      </div>
+      <div class="rate-card">
+        <span class="rate-label">Full Day</span>
+        <div class="rate-name">8 Hours</div>
+        <div class="rate-hours">Maximum time, maximum fish</div>
+        <div class="rate-price">$950</div>
+        <div class="rate-deposit">$200 deposit required at booking</div>
+      </div>
+    </div>
+    <p class="rates-fine reveal">All trips include rod, tackle, and bait. Your fishing license is covered. Tip for the First Mate not included &mdash; 20% is customary.</p>
+    <p class="rates-contact reveal">Questions? <a href="tel:+15706475060">(570) 647-5060</a> &nbsp;&middot;&nbsp; <a href="mailto:fish18405@gmail.com">fish18405@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ──────────────────────────────────── -->
+<section class="testimonials-sec" aria-labelledby="reviews-heading">
+  <div class="wrap">
+    <h2 id="reviews-heading" class="reveal">What our guests say</h2>
+    <div class="reviews-grid">
+      <div class="review reveal">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"[Replace with a real customer review. Captain Craig put us right on the fish — we had an incredible day out on the water!]"</p>
+        <p class="review-author">— Guest name, location</p>
+      </div>
+      <div class="review reveal">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"[Replace with a real customer review. The First Mate was incredibly helpful and patient, especially with our kids who had never fished before.]"</p>
+        <p class="review-author">— Guest name, location</p>
+      </div>
+      <div class="review reveal">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"[Replace with a real customer review. Booked for a group outing — Captain Craig knew exactly where the fish were. Already planning our next trip.]"</p>
+        <p class="review-author">— Guest name, location</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOK ───────────────────────────────────────────── -->
+<section class="book-sec" id="book" aria-labelledby="book-heading">
+  <div class="wrap">
+    <h2 id="book-heading" class="reveal">You could keep reading this…</h2>
+    <p class="reveal">But wouldn't you rather be fishing with Here Fishy Fishy Charters?</p>
+    <a href="tel:+15706475060" class="book-phone reveal" aria-label="Call (570) 647-5060 to book">(570) 647-5060</a>
+    <a href="tel:+15706475060" class="book-btn reveal" aria-label="Call Captain Craig to book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.12 2.38 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 14.92z"/>
+      </svg>
+      Call Captain Craig
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────── -->
+<footer class="site-footer" aria-label="Site footer">
+  <div class="wrap footer-inner">
+    <span class="footer-brand">Here Fishy Fishy Charters</span>
+    <div class="footer-info">
+      <span>Sayreville, NJ</span>
+      <a href="tel:+15706475060">(570) 647-5060</a>
+      <a href="mailto:fish18405@gmail.com">fish18405@gmail.com</a>
+      <span>&copy; 2024</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('site-nav');
+  let pending = false;
+  window.addEventListener('scroll', () => {
+    if (!pending) {
+      requestAnimationFrame(() => {
+        nav.classList.toggle('is-scrolled', window.scrollY > 48);
+        pending = false;
+      });
+      pending = true;
+    }
+  }, { passive: true });
+
+  // Scroll reveal
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
